@@ -592,11 +592,19 @@ jobs:
               await handleCommand(command, arg);
             }
 
+      - name: Mint GitHub App token
+        id: pr_bot_token
+        if: env.LFX_URL_FILES_CHANGED == 'true'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ vars.PR_BOT_APP_ID }}
+          private-key: ${{ secrets.PR_BOT_PRIVATE_KEY }}
+
       - name: Open or update the LFX URL pull request
         if: env.LFX_URL_FILES_CHANGED == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.pr_bot_token.outputs.token }}
           # signoff: true adds the DCO Signed-off-by; author/committer are the bot
           # so author == committer == sign-off, satisfying strict DCO checkers.
           signoff: true
