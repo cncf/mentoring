@@ -1,5 +1,5 @@
 # Auto-generated from cncf/landscape — DO NOT EDIT MANUALLY.
-# Last updated: 2026-12-14
+# Last updated: 2026-12-21
 # Total projects: 241
 
 - name: Aeraki Mesh
@@ -933,6 +933,7 @@
   homepage: https://kubernetes.io/
   logo: https://raw.githubusercontent.com/cncf/landscape/master/hosted_logos/kubernetes.svg
   repo_url: https://github.com/kubernetes/kubernetes
+  has_dot_project: true
 - name: Kubescape
   slug: kubescape
   maturity: incubating
